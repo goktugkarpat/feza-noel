@@ -4,7 +4,7 @@
 
 ## Yılbaşı Yolculuğu
 
-Kar yağarken Feza’nın kapısına bir kızak yanaşıyor. Noel Baba, Feza’nın hediyesini en sona saklamış. Kızağı bu gece Feza sürüyor: üç sokakta 30 çocuğa birer paket götürecekler. Baştan sona yaklaşık beş dakika sürer ve Feza'nın evinde biter.
+Kar yağarken Feza’nın kapısına bir kızak yanaşıyor. Noel Baba, Feza’nın hediyesini en sona saklamış. Kızağı bu gece Feza sürüyor: üç sokakta 30 çocuğa birer paket götürecekler. Baştan sona yaklaşık dört buçuk dakika sürer ve Feza'nın evinde biter.
 
 ## Oynamak için
 

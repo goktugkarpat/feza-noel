@@ -5,7 +5,7 @@
 window.NoelSurus=function({scene,k,f,b,kasaba,fx,audio,cocuk,oyuncak,isler}){
  const {T,V,PI,TU,s,mix,clamp,group,mesh,ball,star,light,patch,bake,box,vel}=Kar,{sin,cos,abs,min,max}=Math;
  const {z,yon,duraklar}=NoelHarita,root=group(scene);root.visible=false;
- const ON=11,UCUS=.6,YAKIN=2.2,ERKEN=3,KULE=2.15,BOY=1.42,TAVAN=3.5;   // ON: paketin kızağın önüne düştüğü yer
+ const ON=11,UCUS=.5,YAKIN=-1,ERKEN=6,KULE=2.15,BOY=1.42,TAVAN=3.5;   // ON: paketin kızağın önüne düştüğü yer
  const st={x:0,y:0,speed:0,flight:0,boost:0,lean:0,tilt:0,done:false};
  const a=V(),q=V(),el=V();
  let no=0,sira=null,son=0,esya=null,toplam=1,ucAn=-99,hedef=0,parmak=false,vy=0,t=0,time=0,hizli=0,sersem=0,bolt=-9,atAn=-9,seri=0,seriAn=-9,ogrendi=0,acik=false,topla=0,konustu=false,isN=0,isAn=0,zip=-9,canAn=-9,ilgi=0,fisek=-9,fisekN=0,kuyruk=[],anons=null;
@@ -171,24 +171,24 @@ window.NoelSurus=function({scene,k,f,b,kasaba,fx,audio,cocuk,oyuncak,isler}){
    const gor=d.x-sx<24&&d.x-sx>-17;
    if(!gor){if(d.kisi){d.kisi.root.visible=d.kisi.shade.visible=false;if(d.oy)d.oy.root.visible=d.oy.shade.visible=false}continue}
    const c=d.kisi||(d.kisi=cocuk(d.no,d.ev)),o=d.tamam?t-d.an:-1,x=kx(d),ky=d.kule,cz=kidZ(d);
-   c.root.visible=c.shade.visible=true;c.root.scale.setScalar(BOY);c.root.position.set(x,ky+.012+(d.tamam?.62*abs(sin(PI*clamp((o-1)/1.1)*2)):0),cz);c.shade.position.set(x,ky+.04,cz);
+   c.root.visible=c.shade.visible=true;c.root.scale.setScalar(BOY);c.root.position.set(x,ky+.012+(d.tamam?.62*abs(sin(PI*clamp((o-.75)/1.1)*2)):0),cz);c.shade.position.set(x,ky+.04,cz);
    const yon0=clamp((sx+2-x)*.09,-.8,.8),kay=d.yer==='b'?1-s(0,.25,d.dur?max(0,t-(d.durAn??(d.durAn=t))):0):0;c.root.rotation.y=mix(yon0,1.15*(d.hv||0),kay);c.root.rotation.z=-.13*(d.hv||0)*kay;
    if(kay&&fx.adet&&abs(d.hv)>.4)fx.dot(x-.3*d.hv,.06,cz+.1,-1.2*d.hv,.5+.5*Math.random(),.2,.4,.1,0xe9fbff,0,2);
    // Paket havadayken kollar uzanır, tutar, kapağı açar; oyuncak kutudan çıkar.
-   const uzan=d.yolda?s(.05,.35,t-d.at):d.tamam?1:0,sev=d.tamam?s(.85,1.25,o):0,ac=d.tamam?s(.5,.95,o):0;
-   c.tick(time,{elSalla:d.tamam?.9*s(2.9,3.5,o):(.55+.4*sin(time*2+d.x))*(1-uzan),kos:0,yol:1,al:uzan*(1-s(.95,1.2,o)),sevin:sev*(1-.6*s(3.1,3.9,o)),bakX:clamp((sx-x)*.12,-.8,.8),bakY:.3,tepki:d.no%6,sure:d.tamam?o-.95:-1,oyna:-1});
+   const uzan=d.yolda?s(.05,.35,t-d.at):d.tamam?1:0,sev=d.tamam?s(.6,1,o):0,ac=d.tamam?s(.25,.6,o):0;
+   c.tick(time,{elSalla:d.tamam?.9*s(2.9,3.5,o):(.55+.4*sin(time*2+d.x))*(1-uzan),kos:0,yol:1,al:uzan*(1-s(.7,.95,o)),sevin:sev*(1-.6*s(3.1,3.9,o)),bakX:clamp((sx-x)*.12,-.8,.8),bakY:.3,tepki:d.no%6,sure:d.tamam?o-.7:-1,oyna:-1});
    d.ev.ac=1-.7*s(6,16,sx-d.x);d.ev.neseli=sev;
    const h=d.hediye;
-   if(d.tamam&&o<1.35){
+   if(d.tamam&&o<1.1){
     if(!h){const p=NoelPaket(d.no);root.add(p.root);d.hediye=p}
     const p=d.hediye;p.root.visible=true;c.sol.getWorldPosition(q);c.sag.getWorldPosition(a);a.add(q).multiplyScalar(.5);
-    p.root.position.set(a.x,a.y+.04,a.z+.06);p.root.scale.setScalar(.8*(1-s(1.1,1.35,o)));p.root.rotation.set(0,.2,0);p.tick(time,ac,true);
-    if(!d.patla&&o>.72){d.patla=true;fx.burst(a,30,1,2);audio.hit('open')}
+    p.root.position.set(a.x,a.y+.04,a.z+.06);p.root.scale.setScalar(.8*(1-s(.85,1.1,o)));p.root.rotation.set(0,.2,0);p.tick(time,ac,true);
+    if(!d.patla&&o>.42){d.patla=true;fx.burst(a,30,1,2);audio.hit('open')}
    }else if(h)h.root.visible=false;
-   if(d.tamam&&o>.75){
-    const e=d.oy||(d.oy=oyuncak(oyNo(d))),r=s(.75,1.2,o);
+   if(d.tamam&&o>.45){
+    const e=d.oy||(d.oy=oyuncak(oyNo(d))),r=s(.45,.9,o);
     e.root.visible=e.shade.visible=true;e.root.position.set(x+(ky?.62:1.45)*r,ky+.03+1.25*(1-r)+.6*sin(PI*r),cz+(ky?.3:.4));e.root.scale.setScalar(max(.01,(ky?.95:1.35)*r));e.root.rotation.y=.2*sin(time*2);
-    e.shade.position.set(x+(ky?.62:1.45),ky+.045,cz+(ky?.3:.4));e.shade.material.opacity=.7*r;e.tick(o-.75,{sevinc:r,oyna:o-1.1})
+    e.shade.position.set(x+(ky?.62:1.45),ky+.045,cz+(ky?.3:.4));e.shade.material.opacity=.7*r;e.tick(o-.45,{sevinc:r,oyna:o-.8})
    }
   }
  }
@@ -252,11 +252,11 @@ window.NoelSurus=function({scene,k,f,b,kasaba,fx,audio,cocuk,oyuncak,isler}){
  function tick(tm,dt){
   time=tm;t+=dt;hizli=max(0,hizli-dt);sersem=max(0,sersem-dt*1.3);
   const bas=sira[0].x-25.5,u=clamp((st.x-bas)/(son-bas)),dd=siradaki(),yv=dd&&st.x+ON>kx(dd)-ERKEN-1.6;
-  // Paket uçarken ve çocuk açarken kızak ağırdan alır, kamera çocuğa yaklaşır.
-  const acan=sira.some(d=>d.yolda||d.tamam&&t-d.an<1.5);ilgi+=((yv||acan?1:0)-ilgi)*vel(acan||yv?3:1.8,dt);
+  // Paket uçarken ve çocuk açarken kızak hızını korur, yalnız kamera yumuşakça çocuğa yaklaşır.
+  const acan=sira.some(d=>d.yolda||d.tamam&&t-d.an<1.5);ilgi+=((yv||acan?1:0)-ilgi)*vel(1.5,dt);
   // Hediye düğmesi görünürken kızak biraz yavaşlar; bakıp basmaya zaman kalır.
-  const istenen=(mix(5.1,6.3,u)+.3*no+3*s(0,.4,hizli))*(1-.42*sersem)*(yv||acan?.3:1)*(1-.3*s(son-6,son,st.x));
-  st.speed+=(istenen-st.speed)*vel(yv||acan?4.5:2.6,dt);st.x+=st.speed*dt;
+  const istenen=(mix(4.9,5.4,u)+.12*no+3*s(0,.4,hizli))*(1-.42*sersem)*(yv||acan?.86:1)*(1-.3*s(son-6,son,st.x));
+  st.speed+=(istenen-st.speed)*vel(1.5,dt);st.x+=st.speed*dt;
   // Parmak yayı çeker; bırakınca kızak yumuşakça kara iner.
   const zp=t-zip<1.15,h=zp?max(parmak?hedef:0,2.95):parmak?hedef:0,ivme=zp?13:parmak?34:9;
   vy+=((h-st.y)*ivme-vy*(zp?4.6:parmak?9.5:6.4))*dt;st.y=clamp(st.y+vy*dt,0,TAVAN);
@@ -321,7 +321,7 @@ window.NoelSurus=function({scene,k,f,b,kasaba,fx,audio,cocuk,oyuncak,isler}){
   const y=st.y*.34;
   at.set(st.x+1.95,y+1.75,z(st.x)-.72);eye.set(st.x+5.47,y+3.5,z(st.x)+10.9);
   at.lerp(a.set(st.x+5.9,y+2.6,z(st.x+3)-1.2),uz);eye.lerp(q.set(st.x+6.8,y+5.1,z(st.x+3)+18.4),uz);
-  const g=ilgi*uz;at.x+=1.7*g;at.y-=.55*g;eye.x+=1.7*g;eye.y-=1.1*g;eye.z-=2.6*g
+  const g=ilgi*uz;at.x+=2.4*g;at.y-=.55*g;eye.x+=2.4*g;eye.y-=1.1*g;eye.z-=2.6*g
  }
  return {enter,exit,tick,at,artik,dokun,camera,tus(y){hedef=clamp(y,0,TAVAN);parmak=y>0},
   get acik(){return acik},get son(){return son},get st(){return st},get ogrendi(){return ogrendi||no>0},get topla(){return topla},get toplam(){return toplam},get sira(){return sira},get esya(){return esya},get no(){return no},
