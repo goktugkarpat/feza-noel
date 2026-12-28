@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#13244f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Noel Baba"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-192.png">
+<title>Feza ve Noel Baba • Yılbaşı Yolculuğu</title><link rel="stylesheet" href="kar.css"><link rel="stylesheet" href="vitrin.css">
+</head><body>
+<main id="oyun" aria-label="Feza ve Noel Baba">
+  <canvas id="vadi"></canvas><div id="cerceve"></div>
+  <div id="ust"><button id="ses" class="yuvarlak" aria-label="Sesi kapat"></button><div id="yol" hidden><div id="evler"></div></div><button id="dur" class="yuvarlak" aria-label="Mola ver" hidden></button></div>
+  <section id="afis"><div class="isim"><h1><span>Feza</span> <small>ve</small> <b>Noel Baba</b></h1><div id="altisim">Yılbaşı Yolculuğu</div></div>
+  <div id="basSatir">
+    <button id="basla" class="ana" aria-label="Oyuna başla"><span id="baslogo"></span><span id="basmetin">Başla</span></button>
+    <button id="ilk" class="yuvarlak" aria-label="Baştan oyna" title="Baştan oyna" hidden></button>
+  </div></section>
+  <div id="yildizlar" hidden aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3L25 14L37 15L28 23L31 35L20 29L9 35L12 23L3 15L15 14Z" fill="#ffd23f" stroke="#fff6c9" stroke-width="2.5" stroke-linejoin="round"/></svg><div><i id="yildizdolu"></i></div></div>
+  <div id="parmak" hidden aria-hidden="true"><svg viewBox="0 0 60 80"><path d="M22 44V12Q22 5 28 5Q34 5 34 12V34Q50 33 52 44Q54 62 44 74H25Q15 62 9 52Q6 44 14 44Q18 44 22 50Z" fill="#fff8e3" stroke="#23305e" stroke-width="4" stroke-linejoin="round"/></svg></div>
+  <div id="sonuc" hidden aria-hidden="true"></div>
+  <button id="at" aria-label="Hediye at" hidden></button>
+  <div id="baslik" hidden></div>
+  <div id="hikaye" hidden></div>
+  <div id="kartpostal" hidden><div class="kutla">Mutlu yıllar, <b>Feza!</b></div></div>
+  <button id="yeniden" hidden class="ana" aria-label="Yeniden oyna"><svg viewBox="0 0 40 40" fill="none" stroke="#fffbd9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12A14 14 0 1 1 6.5 24M8 4L7 15L18 15"/></svg>Bir daha</button>
+  <button id="hatira" hidden aria-label="Oyuncak sandığı"></button>
+  <section id="vitrin" hidden aria-label="Oyuncak sandığı">
+    <button id="vitrinCik" class="yuvarlak" aria-label="Geri dön"></button>
+    <div id="vitrinAd" aria-live="polite"></div><div id="vitrinDiz" aria-hidden="true"></div>
+    <button id="vitrinSol" class="yuvarlak" aria-label="Önceki oyuncak"></button>
+    <button id="vitrinSag" class="yuvarlak" aria-label="Sonraki oyuncak"></button>
+    <div id="vitrinYerler" aria-label="Sokaklar"></div>
+  </section>
+  <div id="beyaz"></div>
+  <section id="mola" role="dialog" aria-modal="true" aria-labelledby="molaAd" hidden>
+    <div id="molaKart">
+      <svg id="molaKar" viewBox="0 0 480 78" aria-hidden="true">
+        <path d="M12 65Q8 14 60 13C107 4 151 15 197 8Q260 3 298 10C351 16 370 5 424 12Q467 11 469 62Q449 84 415 54Q378 39 332 54C298 66 278 46 252 46C226 43 211 56 193 50Q146 38 121 52Q102 62 72 55Q52 50 35 64Q20 78 12 65" fill="#72b4ed" stroke="#183560" stroke-width="4"/>
+        <path d="M11 54Q14 12 60 9C112 2 151 11 193 4Q241 0 298 5C342 12 379 1 427 9Q466 11 470 52C471 63 457 68 449 59Q428 32 381 37Q368 38 345 44Q307 53 268 39C231 30 218 51 188 41Q137 29 99 45C63 57 65 26 34 55Q16 73 11 54Z" fill="#f3fcff"/>
+        <g stroke-linejoin="round" stroke="#125960" stroke-width="2.7">
+          <path d="M400 32Q360 42 342 23Q358 26 357 14Q373 21 377 10Q399 28 400 32" fill="#0aa773"/>
+          <path d="M401 34Q391 16 408 3Q417 18 433 9Q418 24 434 31Q411 32 401 34" fill="#13b886"/>
+          <path d="M401 34Q415 44 432 41Q427 55 441 60Q422 58 420 68Q404 54 401 34" fill="#048860"/>
+        </g>
+        <g stroke="#a62248" fill="#e92a44" stroke-width="2.4"><circle cx="404" cy="31" r="9"/><circle cx="386" cy="33" r="10"/><circle cx="398" cy="46" r="9.5"/></g>
+        <g fill="#ffe9ba"><circle cx="401" cy="27" r="2.5"/><circle cx="382" cy="29" r="3.1"/><circle cx="395" cy="42" r="2.5"/></g>
+      </svg>
+      <div class="molaYildiz" aria-hidden="true"></div><h2 id="molaAd">Mola</h2>
+      <div id="neredeyiz"><div id="rozetler" aria-hidden="true"></div><div id="sokak"></div></div>
+      <button id="devam" class="ana"><span class="simge"></span>Devam et</button>
+      <div id="molaAlt">
+        <button id="don" class="ikinci"><span class="simge"></span>Ana ekran</button>
+        <button id="tekrar" class="ikinci"><span class="simge"></span>Baştan oyna</button>
+      </div>
+      <div id="emin" hidden>
+        <p>İlk eve dönelim mi?</p>
+        <button id="hayir" class="ana"><span class="simge"></span>Vazgeç</button>
+        <button id="evet" class="ikinci"><span class="simge"></span>Baştan oyna</button>
+      </div>
+    </div>
+  </section>
+  <section id="acilis"><div class="flk">❄</div><div>Kızak hazırlanıyor</div><progress value="0" max="100"></progress></section>
+</main>
+<script src="lib/three.js"></script>
+<script src="src/atolye.js"></script>
+<script src="src/gece.js"></script>
+<script src="src/dekor.js"></script>
+<script src="src/camlik.js"></script>
+<script src="src/kasaba.js"></script>
+<script src="src/ev.js"></script>
+<script src="src/tunel.js"></script>
+<script src="src/siluet.js"></script>
+<script src="src/simgeler.js"></script>
+<script src="src/kizak.js"></script>
+<script src="src/alay.js"></script>
+<script src="src/gol.js"></script>
+<script src="src/pati.js"></script>
+<script src="src/kahraman.js"></script>
+<script src="src/kurdele.js"></script>
+<script src="src/hediye.js"></script>
+<script src="src/oyuncak.js"></script>
+<script src="src/gecit.js"></script>
+<script src="src/bisik.js"></script>
+<script src="src/iz.js"></script>
+<script src="src/viyaduk.js"></script>
+<script src="src/seyir.js"></script>
+<script src="src/meydan.js"></script>
+<script src="src/kapi.js"></script>
+<script src="src/kure.js"></script>
+<script src="src/surus.js"></script>
+<script src="src/kutlama.js"></script>
+<script src="src/son.js"></script>
+<script src="src/ses.js"></script>
+<script src="src/yoldefteri.js"></script>
+<script src="src/sergi.js"></script>
+<script src="src/vitrin.js"></script>
+<script src="src/ugurla.js"></script>
+<script src="src/oyun.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))</script>
+</body></html>
