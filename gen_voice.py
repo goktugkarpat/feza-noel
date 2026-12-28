@@ -40,7 +40,7 @@ SOZ = {
     "senin": "Bu son hediye de senin!",
     "yil": "Mutlu yıllar, Feza!",
 }
-OKUNUS = [(r"\bFeza\b", "Fezâ")]   # uzatma işareti olmazsa model "Feyza" okuyor
+OKUNUS = [(r"\bFeza\b", "Fezâ"), (r"\bAferin\b", "Âferin")]   # uzatma işareti olmazsa model "Feyza" okuyor, "Aferin"i ikinci heceden vurguluyor
 ROOT = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(ROOT, "ses"); PAKET = os.path.join(OUT, "baba.js")
 EV = os.path.expanduser("~"); ATOLYE = os.environ.get("DINO_SES") or os.path.join(EV, "dino-atolye", "ses_tts")
 HAM = os.environ.get("PIRIL_SES") or os.path.join(EV, "noel-atolye", "ses", "ham")
