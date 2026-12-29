@@ -91,7 +91,7 @@ window.NoelKasaba=function(scene){
    for(let j=from.x+7.8;j<to.x-5.58;j+=2.86+R()*1.6){
     if(gap>73&&j-from.x>9&&to.x-j>14||merkezler.some(o=>abs(o.x-j)<4.48))continue;
     let r=.47+R()*.86;
-    kopya(R()<.22?4:~~(R()*4),j,0,-4.3-R()*2.35,r,R()*2);
+    kopya(R()<.22?4:~~(R()*4),j,0,-4.3-R()*2.35,r,(R()-.5)*.7);
     if(R()<.55)kopya(8,j+.72,0,-3.38,1.11);
    }
    for(let j=from.x+8.65;j<to.x-7;j+=10.42){

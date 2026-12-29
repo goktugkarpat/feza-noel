@@ -1,7 +1,7 @@
 /* İnternetsiz çalışma. tools/sw_uret.py yazar; elle değiştirme.
    index.html önce ağdan, diğer dosyalar önce önbellekten. Yalnız 'feza-noel-' önekli eski önbellekleri siler. */
 'use strict';
-const ONEK='feza-noel-',CACHE=ONEK+'fe7606041c';
+const ONEK='feza-noel-',CACHE=ONEK+'cf906f5ad1';
 const DOSYALAR=[
  "index.html",
  "kar.css",
@@ -11,6 +11,8 @@ const DOSYALAR=[
  "lib/three.js",
  "src/alay.js",
  "src/atolye.js",
+ "src/baca.js",
+ "src/balina.js",
  "src/bisik.js",
  "src/camlik.js",
  "src/dekor.js",
@@ -22,8 +24,10 @@ const DOSYALAR=[
  "src/iz.js",
  "src/kahraman.js",
  "src/kapi.js",
+ "src/kardan.js",
  "src/kasaba.js",
  "src/kizak.js",
+ "src/kurabiyeev.js",
  "src/kurdele.js",
  "src/kure.js",
  "src/kutlama.js",
@@ -37,6 +41,7 @@ const DOSYALAR=[
  "src/siluet.js",
  "src/simgeler.js",
  "src/son.js",
+ "src/super.js",
  "src/surus.js",
  "src/tunel.js",
  "src/ugurla.js",

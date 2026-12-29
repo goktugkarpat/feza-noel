@@ -69,7 +69,7 @@ window.NoelSon=function(scene,k,f,b,kasaba,fx,alkis){
    const hug=s(11.62,13.16,mt)*(1-s(15.68,17.86,mt)),both=s(.13,.84,hug);
    const x=son.x=mix(started,yol,ride),ys=1.23*fly,spd=son.hiz=6.55*sin(PI*ride),zz=z(x)-1.37*s(4.42,8.52,t);
    son.open=done?mt:-1;son.bekle=(!done&&t>=17.16);
-   son.kutla=done&&mt>=1.2;son.bitis=done&&mt>=18.54;
+   son.kutla=done&&mt>=1.2;son.bitis=done&&mt>=16;
    son.metin=t>11.85&&t<14.85?'Bütün hediyeleri dağıttık Feza!':t>=14.85&&t<17.24?'Bu son hediye de senin!':done&&mt>10.6&&mt<14.78?'Mutlu yıllar, Feza!':'';
    h.neseli=s(5.75,9,t);pool.material.opacity=.27+.41*show;
    k.root.position.set(x,ys,zz);k.root.rotation.set(0,yon(x),.088*sin(TU*s(.07,8.21,t)),'YXZ');

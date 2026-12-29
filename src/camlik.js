@@ -38,13 +38,17 @@ W.NoelCamlik=function(scene){
   [.67,.949,.00,0xf2f7ff],[.79,.78,.00,0xe7f0ff],[.88,.55,.06,0xc5defd],
   [.964,.27,.28,0x9fbdee],[1.04,.18,.57,0xa4bff5],[1.20,.08,.89,0xcbdfff],
   [1.36,.00,1,0xdbeaff],[1.49,.00,.89,0xb0ccff],[1.65,.00,.57,0xa4bef6],
-  [1.86,.00,.35,0xafcdfd],[2.36,.00,.18,0x94b5f3],[3.3,.00,.1,0x829fe0],
-  [4.5,.00,-.1,0x6788dc]
+  [1.86,.00,.35,0xafcdfd],[2.36,.00,.18,0xaecafa],[3.3,.00,.1,0xb8d1fb],
+  // Dikey ekranda karenin altı da kar olsun: sırt kameranın altına kadar sürer.
+  [4.5,.00,.1,0xc3d9fd],[5.7,.00,.1,0xb9d1fb],[6.9,.00,.1,0xa9c4f6],[7.4,.00,-.1,0x8dabea]
  ];
  const palette=en.map(a=>new T.Color(a[3]).multiplyScalar(255+29*s(.89,1.804,a[0]))),N=en.length,row=6*(N-1);
  const uv=new T.BufferAttribute(new Float32Array((ADIM+3)*N*2),2);
  for(let i=-1,n=0;i<=ADIM+1;i++)for(let j=0;j<N;j++){
-   uv.setXY(n++,i/ADIM,Math.max(.02,(en[j][0]-.636)/2.72))
+   // Dokunun üstü bitince çizgilenmesin: temiz kar bölümünde ileri geri gezer.
+   let v=Math.max(.02,(en[j][0]-.636)/2.72);
+   if(v>.98){const f=(v-.98)%1.12;v=.98-min(f,1.12-f)}
+   uv.setXY(n++,i/ADIM,v)
  }
  const faces=new Uint16Array((ADIM+2)*row);
  for(let i=0,k=0;i<ADIM+2;i++)for(let j=0;j<N-1;j++){
@@ -61,7 +65,7 @@ W.NoelCamlik=function(scene){
    g.setAttribute('normal',new T.BufferAttribute(new Int16Array(n),3,true).setUsage(T.DynamicDrawUsage));
    g.setAttribute('color',new T.BufferAttribute(new Uint8Array(n),3,true).setUsage(T.DynamicDrawUsage));
    g.setAttribute('uv',uv);g.setIndex(shared);g.setDrawRange(row,ADIM*row);
-   g.boundingSphere=new T.Sphere(new T.Vector3(),9.1);
+   g.boundingSphere=new T.Sphere(new T.Vector3(),12);
    const m=new T.Mesh(g,pudra);m.name='Kar sırtı';root.add(m);return m
  }
  function kesit(x,r){
@@ -158,7 +162,7 @@ W.NoelCamlik=function(scene){
        let y=sec.y+sec.boy*e[1]+sec.kar*e[2],z=sec.q+sec.en*q;
        if(j>=9){
          const u=s(.945,1.982,q),v=s(1.01,2.35,q);
-         y+=(j<18?(.057*sec.kivrim*u*(1-v)+(.267+sec.sirt*.143)*u+.431*v):-.38)*sec.pay;
+         y+=(j<N-1?(.057*sec.kivrim*u*(1-v)+(.267+sec.sirt*.143)*u+.431*v+s(2.6,4.5,q)*(.16+.07*sin(x*.8+q*1.7))):-.38)*sec.pay;
          z+=(sec.cephe+2.08*(q-1.65)-z)*s(.91,1.95,q)
        }
        a.setXYZ(n,x,y,z);
@@ -166,7 +170,7 @@ W.NoelCamlik=function(scene){
      }
    }
    a.needsUpdate=c.needsUpdate=true;
-   isik(g);g.boundingSphere.center.set(X+BOY*.5,.15,z(X+BOY*.5)+8.03);
+   isik(g);g.boundingSphere.center.set(X+BOY*.5,.15,z(X+BOY*.5)+10.6);
    for(let i=0;i<2;i++){
      const m=o.dallar[i],x=i?x2:x1;
      const t=kesit(x,sec);m.visible=t>.38;if(!m.visible)continue;

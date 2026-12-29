@@ -95,7 +95,7 @@ function hud(){
  const h=won-(idx-idx%5),ilkSokak=phase==='surus'||idx%5===4&&(phase==='approach'||phase==='drop');
  $('yildizlar').hidden=phase!=='surus';
  if(ilkSokak){
-   $('yol').hidden=false;const kk=[...(surus.acik?surus.kalpler:Array(9).fill(true)),won>idx&&phase==='drop'],an='s'+kk.join();
+   $('yol').hidden=false;const kk=[...(surus.acik?surus.kalpler:Array(6).fill(true)),won>idx&&phase==='drop'],an='s'+kk.join();
    if(lastHeart!==an){lastHeart=an;$('evler').innerHTML=kk.map(hudHeart).join('')}
    if(phase==='surus')$('yildizdolu').style.width=100*surus.topla/surus.toplam+'%'
  }else if(lastHeart!==h){lastHeart=h;$('evler').innerHTML=Array.from({length:5},(_,j)=>hudHeart(j<h)).join('');if(h>0&&h<=5)$('evler').children[h-1].classList.add("sonKalp")}
@@ -236,7 +236,7 @@ function position(){
   if(t>=basAn&&!armed&&$('at').hidden)hud()
  }else if(phase==='drop'){
   const dist=r.x-5.89-takeX,go=clamp(t-4.03-sakla);
-  x=takeX+dist*(1-exp(-t*.92))+(takeV-dist*.92)*t*max(0,1-t/.83)**2+.89*go**2.6;
+  x=takeX+dist*(1-exp(-t*.92))+(takeV-dist*.92)*t*max(0,1-t/.83)**2+.89*go**2.6+2.31*max(0,t-5.03-sakla); // sokak sonunda yıldızlar görünürken kızak süzülmeyi sürdürür
  }else if(phase==='title')x=-1.9;
  speed=a&&t===0?startV:dt>0?min(7,max(0,(x-old)/dt)):0;
  k.root.position.set(x,y,z(x));k.root.rotation.y=yon(x);
@@ -273,25 +273,38 @@ function camera(instant=false){
 function surusBasla(d=0){
  finishStop();idx=won=5*d;surus.enter(d,x,max(speed,2.5));phaseTo('surus')
 }
-let sonucSay=[];
-function sonucKapat(){sonucSay.forEach(clearTimeout);sonucSay=[];$('sonuc').hidden=true;$('parmak').hidden=true}
+// Sokak sonu yıldızları oyun süresiyle ilerler (molada durur); perde ancak onlar görüldükten sonra iner.
+let sonucT=-1,sonucN=0,yolBekle=-1;
+function sonucKapat(){sonucT=yolBekle=-1;$('sonuc').hidden=true;$('parmak').hidden=true}
+function sonucTick(){
+ if(sonucT<0)return;
+ const once=sonucT;sonucT+=dt;
+ for(let i=0;i<sonucN;i++){const an=.25+i*.42;if(once<an&&sonucT>=an)audio.hit('sonuc',i)}
+}
 function sonucAc(n){
  $('sonuc').innerHTML=[0,1,2].map(i=>'<svg viewBox="0 0 40 40" class="'+(i<n?'dolu':'')+'" style="--g:'+(.25+i*.42)+'s"><path d="M20 3L25 14L37 15L28 23L31 35L20 29L9 35L12 23L3 15L15 14Z" stroke-linejoin="round"/></svg>').join('');
- $('sonuc').hidden=false;
- for(let i=0;i<n;i++)sonucSay.push(setTimeout(()=>audio.hit('sonuc',i),250+i*420));
- sonucSay.push(setTimeout(()=>{$('sonuc').hidden=true},3900))
+ $('sonuc').hidden=false;sonucT=0;sonucN=n
 }
 // Oyunda üç sokak var. Göl gezisinden sonra kar perdesi iner, kızak Feza'nın evine varır ve oyun biter.
 const SOKAK=3;
 let perde=-1;
-function eveDon(){
+// GEZINTI=true sokak aralarındaki çan/kurabiye/balina gezintilerini geri açar (oyun ~1 dk uzar).
+const GEZINTI=false;let perdeSokak=-1;
+function eveDon(sonraki=-1){
  if(perde>=0)return;
- perde=0;$('beyaz').classList.add('kapan');audio.talk('eve')
+ perde=0;perdeSokak=sonraki;$('beyaz').classList.add('kapan');if(sonraki<0)audio.talk('eve')
 }
 function perdeTick(){
+ sonucTick();
+ if(yolBekle>=0&&(yolBekle-=dt)<0){yolBekle=-1;sokakBitti()}
  if(perde<0)return;
  const once=perde;perde+=dt;
- if(once<.75&&perde>=.75){
+ if(once<.75&&perde>=.75)sonucKapat();
+ if(once<.75&&perde>=.75&&perdeSokak>=0){
+   finishStop();leave();k.root.rotation.set(0,yon(x),0,'YXZ');y=flight=0;x=ilk[perdeSokak]-25.5;speed=2;first=true;surusBasla(perdeSokak);
+   for(let i=0;i<9;i++)kasaba.tick(time,x+5,idx,.25,cam.aspect);
+   $('beyaz').classList.remove('kapan')
+ }else if(once<.75&&perde>=.75){
    finishStop();leave();surus.exit();seyir.exit();k.root.rotation.set(0,0,0);y=flight=0;won=25;idx=24;x=yer[24].x+3;first=true;lastStop();
    for(let i=0;i<9;i++)kasaba.tick(time,x,idx,.6,cam.aspect);
    $('beyaz').classList.remove('kapan')
@@ -303,7 +316,12 @@ function surprise(){
  finishStop();meydan.enter(Math.floor(idx/5),x,speed);phaseTo("square")
 }
 function travel(){
- if(surus.acik&&surus.topla)sonucAc(surus.puan);
+ if(yolBekle>=0)return;
+ if(surus.acik&&surus.topla){sonucAc(surus.puan);yolBekle=1.4;return}
+ sokakBitti()
+}
+function sokakBitti(){
+ if(!GEZINTI){const d=Math.floor(idx/5)+1;eveDon(d>=SOKAK?-1:d);return}
  finishStop();seyir.enter(Math.floor(idx/5),x);phaseTo('festival');
 }
 // Modelleri ilk göründükleri karede topluca kurmak yerine,
@@ -335,7 +353,7 @@ function onHazirlik(){
 function update(delta){
  if(vitrin.acik){vitrin.tick(delta);audio.tick(phase,clock,idx,0,0,phase==='final'?final.son.open:kapi.board,false);return}
  time+=delta;clock+=delta;dt=delta;perdeTick();fx.basla(delta);onHazirlik();
- if(phase==='drop'&&clock>=5.03+sakla){
+ if(phase==='drop'&&clock>=4.5+sakla&&perde<0){
    if(idx<24){if(idx%5===4)travel();else if(idx%5===1)surprise();else approach(idx+1)}else lastStop()
  }
  if(phase==='intro'){
@@ -397,6 +415,7 @@ function start(){
  basGiris();if(defter.kayit)defter.yaz(0);kapi.enter();phaseTo("intro")
 }
 function devamEt(){
+ if(perde>=0)return;
  const kayit=defter.kayit;if(!kayit||kayit.n>5*SOKAK&&kayit.n<25){start();return}
  basGiris();won=kayit.n;idx=won-1;
  // Çocuğun sürprizini izledikten sonra başa dönen oyuncuyu ödülden mahrum bırakma.

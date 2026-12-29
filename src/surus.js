@@ -8,7 +8,7 @@ window.NoelSurus=function({scene,k,f,b,kasaba,fx,audio,cocuk,oyuncak,isler}){
  const ON=11,UCUS=.5,YAKIN=-1,ERKEN=6,KULE=2.15,BOY=1.42,TAVAN=3.5;   // ON: paketin kızağın önüne düştüğü yer
  const st={x:0,y:0,speed:0,flight:0,boost:0,lean:0,tilt:0,done:false};
  const a=V(),q=V(),el=V();
- let no=0,sira=null,son=0,esya=null,toplam=1,ucAn=-99,hedef=0,parmak=false,vy=0,t=0,time=0,hizli=0,sersem=0,bolt=-9,atAn=-9,seri=0,seriAn=-9,ogrendi=0,acik=false,topla=0,konustu=false,isN=0,isAn=0,zip=-9,canAn=-9,ilgi=0,fisek=-9,fisekN=0,kuyruk=[],anons=null;
+ let basili=false,no=0,tum=null,kilit=null,sira=null,son=0,esya=null,toplam=1,ucAn=-99,hedef=0,parmak=false,vy=0,t=0,time=0,hizli=0,sersem=0,bolt=-9,atAn=-9,seri=0,seriAn=-9,ogrendi=0,acik=false,topla=0,konustu=false,isN=0,isAn=0,zip=-9,canAn=-9,ilgi=0,fisek=-9,fisekN=0,kuyruk=[],anons=null;
  /* ---- yoldaki şeyler ---- */
  const kalip={
   yildiz(){const g=group();star(g,0xff9d12,0,0,0,.37,'foil');star(g,0xffe14d,0,0,.06,.31);bake(g,{cast:false,receive:false});light(g,0xffc53a,0,0,-.1,1.5,.42);return g},
@@ -78,46 +78,50 @@ window.NoelSurus=function({scene,k,f,b,kasaba,fx,audio,cocuk,oyuncak,isler}){
  }
  const kemer=(p,n=5)=>yay(p-3.2,n,1.6,u=>1.25+1.35*sin(PI*u)),adam=p=>{koy('adam',p,0);kemer(p)},bulut=p=>{koy('bulut',p,4.65);yay(p-2.4,4,1.6,()=>0)},
   hop=(tur,p)=>{koy(tur,p,0);yay(p+3.2,6,1.5,u=>1.7+1.5*sin(PI*(.18+.75*u)))};
+ // Halkalar boşluğun ortasında durur (x+5,5…12): evin, fenerin ve süslü ağacın önünü kesmesin.
  // x: iki evin arasındaki boşluğun başı. Zorluk evden eve ve sokaktan sokağa artar.
  const DIZ=[[
    x=>yay(x+2,8,1.7,u=>2.7*s(.1,.95,u)),
    x=>adam(x+8),
    x=>{yay(x+2,4,1.7,u=>2.1*u);koy('halka',x+11,3.3)},
-   x=>canYolu(0,x-1),
    x=>{adam(x+3.5);adam(x+12.5)},
+   x=>canYolu(0,x-1),
    x=>{yay(x+1,3,1.5,u=>2.6-u);bulut(x+9.5)},
    x=>{adam(x+3);bulut(x+12.5)},
-   x=>{yay(x+1,9,1.55,u=>1.35-1.35*cos(TU*u));koy('halka',x+15.5,3.4)},
+   x=>{yay(x+1,9,1.55,u=>1.35-1.35*cos(TU*u));koy('halka',x+7.2,3.6)},
    x=>{adam(x+2);bulut(x+9.5);yay(x+14,2,1.4,()=>2.4)}
   ],[
    x=>yay(x+1,9,1.6,u=>1.2+1.2*sin(TU*u)),
    x=>hop('jole',x+4),
    x=>{adam(x+3);yay(x+9,5,1.6,u=>2.3*u)},
-   x=>{hop('jole',x+2);koy('halka',x+15.5,3.3)},
+   x=>{hop('jole',x+2);koy('halka',x+8.4,3.9)},
    x=>canYolu(1,x-2),
    x=>{bulut(x+4);adam(x+12.5)},
    x=>{adam(x+1.5);hop('jole',x+7.5)},
    x=>{yay(x,10,1.6,u=>1.35-1.35*cos(TU*1.5*u))},
-   x=>{adam(x+2);koy('halka',x+8.5,3.3);yay(x+11.5,4,1.5,u=>2.4-1.2*u)}
+   x=>{adam(x+2);koy('halka',x+5.5,3.3);yay(x+11.5,4,1.5,u=>2.4-1.2*u)}
   ],[
    x=>hop('delik',x+3),
    x=>{yay(x,5,1.6,u=>2.4*u);bulut(x+13)},
    x=>{adam(x+2);hop('delik',x+8)},
    x=>{adam(x+2);adam(x+8);adam(x+14)},
-   x=>{bulut(x+3);hop('delik',x+8.5)},
    x=>canYolu(2,x-3),
+   x=>{bulut(x+3);hop('delik',x+8.5)},
    x=>{hop('delik',x+2);koy('halka',x+14.5,3.4)},
    x=>{adam(x+1);bulut(x+7.5);adam(x+14)},
    x=>{yay(x,5,1.5,u=>2.5*u);koy('halka',x+9,3.4);yay(x+11.5,4,1.5,u=>2.6-2*u)}
   ]];
  // Kapıdakilerin nerede beklediği: y yerde, k kulede, b buzda kayıyor.
  const YER=['yyyyyyyyy','yykykykyk','ybybkbybk'];
+ // Her sokakta evlerin rolü: '' olağan, baca: bacadan atılır, bos: kimse beklemez, buyuk: büyük an.
+ const ROL=['','','bos','baca','bos','','buyuk','baca',''];
  duraklar.forEach((dd,d)=>{
   ekle=[];cesit=SIRADAN[d];const kapi=dd.slice(0,-1);
-  kapi.forEach((q,i)=>{q.yer=YER[d][i];q.kule=q.yer==='k'?KULE:0;q.hx=0;if(q.kule)koy('kule',q.x,0);DIZ[d][i](i?kapi[i-1].x+5.5:q.x-18)});
-  yollar.push({sira:kapi,son:kapi[8].x+5.6,esya:ekle,toplam:ekle.filter(e=>topla_.has(e.tur)).length})
+  kapi.forEach((q,i)=>{q.rol=ROL[i];const teslim=q.rol!=='bos'&&q.rol!=='buyuk';q.yer=q.rol==='baca'?'y':YER[d][i];q.kule=q.yer==='k'?KULE:0;q.hx=0;if(q.kule&&teslim)koy('kule',q.x,0);
+   if(q.rol!=='buyuk')DIZ[d][i](i?kapi[i-1].x+5.5:q.x-18)});
+  yollar.push({tum:kapi,sira:kapi.filter(q=>q.rol!=='bos'&&q.rol!=='buyuk'),son:kapi[8].x+5.6,esya:ekle,toplam:ekle.filter(e=>topla_.has(e.tur)).length})
  });
- function sec(d){no=d;({sira,son,esya,toplam}=yollar[d])}
+ function sec(d){no=d;({tum,sira,son,esya,toplam}=yollar[d])}
  sec(0);
  function kur(e){
   const m=kok[e.tur]||(kok[e.tur]=kalip[e.tur]());
@@ -131,7 +135,7 @@ window.NoelSurus=function({scene,k,f,b,kasaba,fx,audio,cocuk,oyuncak,isler}){
  const cizgi=V();
  function kidZ(d){return d.ev.z+(d.kule?2.5:d.yer==='b'?3.1:2.81)}
  const kx=d=>d.x+(d.hx||0),oyNo=d=>d.no<25?d.no:15+(d.no-25)%10; // ara evlere de oyuncak: öbür sokakların oyuncakları
- function siradaki(){return sira.find(d=>!d.tamam&&!d.yolda&&(st.x+ON<kx(d)+YAKIN||t-d.gor<2.8))}
+ function siradaki(){return sira.find(d=>!d.tamam&&!d.yolda&&!d.tut&&(st.x+ON<kx(d)+YAKIN||t-d.gor<2.8))}
  // Düğme bir kez çıktı mı en az 2,8 sn kalır; çocuk kayıp uzaklaşsa da kaybolmaz.
  const cikti=d=>d&&(d.gor<1e8||st.x+ON>kx(d)-ERKEN&&(d.gor=t,true));
  function firlat(baba,d,x){
@@ -142,6 +146,7 @@ window.NoelSurus=function({scene,k,f,b,kasaba,fx,audio,cocuk,oyuncak,isler}){
   audio.hit('gonder')
  }
  function at(){
+  if(ek.some(m=>m.at?.()))return;
   if(t-atAn<bekle)return;
   // Düğme görünüyorsa atış hiç boşa gitmez; paket çocuğun ellerine kadar uçar.
   const x=st.x+ON,d=siradaki(),var_=cikti(d);
@@ -232,19 +237,21 @@ window.NoelSurus=function({scene,k,f,b,kasaba,fx,audio,cocuk,oyuncak,isler}){
   }
  }
  function carp(e,y){
-  e.al=t;sersem=1;audio.hit('puf',1);soz(['kar1'],14);
+  e.al=t;audio.hit('puf',1);if(!st.korumali){sersem=1;soz(['kar1'],14)}
   for(let i=0;i<3;i++)fx.burst(a.set(e.x+(i-1)*.4,y+.3*i,z(e.x)+.4),26,1.15,0)
  }
  /* ---- akış ---- */
  function enter(d,x,speed,y=0){
   if(acik)exit();sec(d);kuyruk=isler(d);zip=canAn=fisek=-9;ilgi=0;anons=d?['','sokak2','sokak3'][d]:null;anlat={};
-  root.visible=acik=true;Object.assign(st,{x,y,speed,done:false});
+  root.visible=acik=true;kilit=null;basili=false;Object.assign(st,{x,y,speed,done:false,fren:1,yuksel:null});
   hedef=vy=t=hizli=sersem=seri=topla=isN=isAn=0;parmak=false;bolt=atAn=seriAn=-9;konustu=d>0;degisti=true;sozAn=ucAn=-99;
   for(const e of esya){e.al=-1;if(e.g)e.g.visible=false}
-  for(const d of duraklar[no]){d.tamam=d.yolda=d.isabet=d.tam=d.baba=d.patla=d.dur=false;d.durAn=undefined;d.gor=1e9;d.kosX=d.hx=d.hv=0;d.ev=d.no<25?kasaba.gifts[d.no]:kasaba.ara[d.no-25]}
+  for(const d of duraklar[no]){d.tamam=d.yolda=d.isabet=d.tam=d.baba=d.patla=d.dur=d.tut=false;d.durAn=undefined;d.gor=1e9;d.kosX=d.hx=d.hv=0;d.ev=d.no<25?kasaba.gifts[d.no]:kasaba.ara[d.no-25]}
   for(const o of paket){o.an=-9;o.p.root.visible=false}
+  for(const m of ek)m.enter?.(d);
  }
  function exit(){
+  if(acik)for(const m of ek)m.exit?.();kilit=null;
   for(const e of esya)if(e.g)e.g.visible=false;
   root.visible=acik=false;parmak=false;
   for(const d of sira){if(d.kisi){d.kisi.root.scale.setScalar(1);d.kisi.root.rotation.z=0;d.kisi.root.visible=d.kisi.shade.visible=false}if(d.oy)d.oy.root.visible=d.oy.shade.visible=false;if(d.ev)d.ev.ac=d.ev.neseli=0;if(d.hediye)d.hediye.root.visible=false}
@@ -254,26 +261,28 @@ window.NoelSurus=function({scene,k,f,b,kasaba,fx,audio,cocuk,oyuncak,isler}){
   const bas=sira[0].x-25.5,u=clamp((st.x-bas)/(son-bas)),dd=siradaki(),yv=dd&&st.x+ON>kx(dd)-ERKEN-1.6;
   // Paket uçarken ve çocuk açarken kızak hızını korur, yalnız kamera yumuşakça çocuğa yaklaşır.
   const acan=sira.some(d=>d.yolda||d.tamam&&t-d.an<1.5);ilgi+=((yv||acan?1:0)-ilgi)*vel(1.5,dt);
+  st.fren=1;st.yuksel=null;st.korumali=false;for(const m of ek)m.tick?.(time,dt);
+  if(st.fren===1&&!yv&&!acan&&st.yuksel==null&&api.bosMu(24))st.fren=1.25; // boş yolda biraz canlan
   // Hediye düğmesi görünürken kızak biraz yavaşlar; bakıp basmaya zaman kalır.
-  const istenen=(mix(4.9,5.4,u)+.12*no+3*s(0,.4,hizli))*(1-.42*sersem)*(yv||acan?.86:1)*(1-.3*s(son-6,son,st.x));
-  st.speed+=(istenen-st.speed)*vel(1.5,dt);st.x+=st.speed*dt;
+  const istenen=(mix(5.2,5.7,u)+.12*no+3*s(0,.4,hizli))*(1-.42*sersem)*(yv||acan?.86:1)*(1-.3*s(son-6,son,st.x))*st.fren;
+  st.speed+=(istenen-st.speed)*vel(st.fren<.9?4:1.5,dt);st.x+=st.speed*dt;
   // Parmak yayı çeker; bırakınca kızak yumuşakça kara iner.
-  const zp=t-zip<1.15,h=zp?max(parmak?hedef:0,2.95):parmak?hedef:0,ivme=zp?13:parmak?34:9;
-  vy+=((h-st.y)*ivme-vy*(zp?4.6:parmak?9.5:6.4))*dt;st.y=clamp(st.y+vy*dt,0,TAVAN);
+  const zp=t-zip<1.15,yk=st.yuksel!=null&&!(st.korumali&&parmak),h=yk?st.yuksel:zp?max(parmak?hedef:0,2.95):parmak?hedef:0,ivme=yk||zp?13:parmak?34:9;
+  vy+=((h-st.y)*ivme-vy*(yk?6:zp?4.6:parmak?9.5:6.4))*dt;st.y=clamp(st.y+vy*dt,0,TAVAN);
   if(st.y<=0&&vy<0){if(vy<-1.2){audio.hit('land');fx.burst(a.set(st.x,.1,z(st.x)+.4),16,.6,0)}vy=0}
   if(st.y>1.1&&!ogrendi)ogrendi=t;
   if(anons&&t>.5&&!audio.speaking){audio.talk(anons);sozAn=t;anons=null}
-  if(!no&&!ogrendi&&t>1&&t-ucAn>14&&!audio.speaking){ucAn=t;sozAn=t;audio.talk('uc')}
+  if(!no&&!ogrendi&&!kilit&&t>1&&t-ucAn>14&&!audio.speaking){ucAn=t;sozAn=t;audio.talk('uc')}
   st.flight=clamp(st.y*.6);
   st.tilt+=(clamp(vy*.055,-.2,.2)-st.tilt)*vel(9,dt);
   st.boost=max(1-s(.5,1.6,t-bolt),s(0,.3,hizli)*.8);
   k.root.position.set(st.x,st.y,z(st.x));k.root.rotation.set(.12*sersem*sin(t*21),yon(st.x),st.tilt+.05*sersem*sin(t*17),'YXZ');
   yolcular();yolda(st.x,st.y,st.speed);
   if(!anlat.can&&esya.some(e=>e.nota&&!e.sira&&e.x-st.x<17&&e.x-st.x>9)&&!audio.speaking){anlat.can=true;sozAn=t;audio.talk('can')}
-  if(st.y>.15||hizli)for(let j=0;j<fx.adet*(hizli?3:1);j++)fx.dot(st.x-1.4-Math.random()*.6,st.y+.3+.3*Math.random(),z(st.x)+(Math.random()-.5)*1.2,-.6,.5*Math.random(),.1,.8+.4*Math.random(),.1+.12*Math.random(),hizli?[0xff4567,0xffc745,0x93ffcc,0x93deff][~~(Math.random()*4)]:0xffe489,1,.9);
+  if(st.y>.15||hizli)for(let j=0;j<fx.adet*(hizli?3:1);j++)fx.dot(st.x-1.4-Math.random()*.6,st.y+.3+.3*Math.random(),z(st.x)+(Math.random()-.5)*1.2,-.6,.5*Math.random(),.1,.8+.4*Math.random(),.1+.12*Math.random(),hizli?[0xff4567,0xffc745,0xfff6e0,0x4fd98a][~~(Math.random()*4)]:0xffe489,1,.9);
   const d=siradaki(),nx=st.x+ON;
   // Çocuk geride kalmadan son şans Noel Baba'nın.
-  for(const c of sira)if(!c.tamam&&!c.yolda&&c.gor<1e8&&t-c.gor>=2.75&&nx>kx(c)+YAKIN-.15)firlat(true,c,kx(c));
+  for(const c of sira)if(!c.tamam&&!c.yolda&&!c.tut&&c.gor<1e8&&t-c.gor>=2.75&&nx>kx(c)+YAKIN-.15)firlat(true,c,kx(c));
   const yakin=cikti(d);nisan.visible=!!yakin;
   if(yakin){
    // Halka yalnız atış anında görünür ve hep yeşildir: "şimdi bas".
@@ -284,6 +293,7 @@ window.NoelSurus=function({scene,k,f,b,kasaba,fx,audio,cocuk,oyuncak,isler}){
   st.yakin=!!yakin;
   for(const o of paket){
    if(o.an<0)continue;const h=(t-o.an)/UCUS;
+   if(ek.some(m=>m.paket?.(o,h,o.p.root)))continue;
    if(h>=1){indi(o);continue}
    const r=o.p.root,q2=o.durak?.kisi;if(q2){q2.sol.getWorldPosition(q);q2.sag.getWorldPosition(a);o.to.copy(a.add(q).multiplyScalar(.5));o.to.y+=.04;o.to.z+=.06}
    r.position.lerpVectors(o.from,o.to,h);r.position.y+=(1.5+.25*st.y)*sin(PI*h);{const d2=(1-h)*(1-h);r.rotation.set(d2*5,.2+d2*4,d2*2)}r.scale.setScalar(.6+.2*h+.3*sin(PI*h));o.p.tick(time,0);
@@ -311,19 +321,32 @@ window.NoelSurus=function({scene,k,f,b,kasaba,fx,audio,cocuk,oyuncak,isler}){
  function artik(tm,dt,sx){if(!acik)return;time=tm;t+=dt;nisan.visible=false;cocuklar(sx);yolda(sx,99,0);if(sx>son+24)exit()}
  const ray=new T.Raycaster(),nd=new T.Vector2();
  function dokun(tur,ex,ey,cam){
-  if(tur==='birak'){parmak=false;return}
+  if(tur==='birak'){parmak=basili=false;return}
+  const ilkBasis=!basili;basili=true;
   nd.set(ex/innerWidth*2-1,1-ey/innerHeight*2);ray.setFromCamera(nd,cam);
+  if(ilkBasis&&ek.some(m=>m.dokun?.(ex,ey,cam,ray)))return;
   const o=ray.ray.origin,d=ray.ray.direction,u=(z(st.x)-o.z)/d.z;
   hedef=clamp(o.y+d.y*u-1.1,0,TAVAN);parmak=true
  }
  function camera(at,eye){
-  const w=1-.0*st.x,uz=s(0,2.4,t)*(1-s(son-6,son,st.x)),dar=max(0,1.26-innerWidth/innerHeight);
+  const uz=s(0,2.4,t)*(1-s(son-6,son,st.x)),dar=max(0,1.26-innerWidth/innerHeight);
   const y=st.y*.34;
   at.set(st.x+1.95,y+1.75,z(st.x)-.72);eye.set(st.x+5.47,y+3.5,z(st.x)+10.9);
   at.lerp(a.set(st.x+5.9,y+2.6,z(st.x+3)-1.2),uz);eye.lerp(q.set(st.x+6.8,y+5.1,z(st.x+3)+18.4),uz);
-  const g=ilgi*uz;at.x+=2.4*g;at.y-=.55*g;eye.x+=2.4*g;eye.y-=1.1*g;eye.z-=2.6*g
+  // Çocuğa yaklaşırken Feza hep karede kalır; dar (dikey) ekranda hiç kayma ve yaklaşma yok.
+  const g=ilgi*uz*s(1.15,1.42,innerWidth/innerHeight);at.x+=.5*g;at.y-=.25*g;eye.x+=.5*g;eye.y-=.45*g;eye.z-=.9*g;
+  for(const m of ek)m.camera?.(at,eye)
  }
- return {enter,exit,tick,at,artik,dokun,camera,tus(y){hedef=clamp(y,0,TAVAN);parmak=y>0},
+ /* ---- eklentiler (src/super, baca, kardan, kurabiyeev, balina). Sözleşme: src/EKLER.md ---- */
+ const api={T,V,Kar,scene,root,k,f,b,fx,audio,kasaba,st,z,yon,soz,at,kx,kidZ,oyNo,oyuncak,
+  get t(){return t},get time(){return time},get no(){return no},get duraklar(){return tum},get sira(){return sira},get oran(){return topla/toplam},get son(){return son},
+  // Aynı anda tek büyük olay.
+  kilitle(ad){if(kilit&&kilit!==ad)return false;kilit=ad;return true},birak(ad){if(kilit===ad)kilit=null},get kilit(){return kilit},
+  // Yakında (uzaklik birim içinde) dilek, baca ya da büyük an yoksa true.
+  bosMu(uzaklik=30){const nx=st.x+ON;return !kilit&&!tum.some(d=>d.rol&&d.rol!=='bos'&&!d.tamam&&d.x-nx>-6&&d.x-nx<uzaklik)},
+  firlat(d,baba=false){firlat(baba,d,kx(d))},indir:indi,ON};
+ const ek=(window.NoelEk||[]).map(fn=>fn(api));
+ return {enter,exit,tick,at,artik,dokun,camera,api,ek,tus(y){hedef=clamp(y,0,TAVAN);parmak=y>0},
   get acik(){return acik},get son(){return son},get st(){return st},get ogrendi(){return ogrendi||no>0},get topla(){return topla},get toplam(){return toplam},get sira(){return sira},get esya(){return esya},get no(){return no},
   get kalpler(){return sira.map(d=>d.isabet)},
   get degisti(){const o=degisti;degisti=false;return o},
