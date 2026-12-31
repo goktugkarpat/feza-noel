@@ -66,9 +66,11 @@ function init(){
  k.root.position.set(x,y,z(x));k.root.rotation.y=yon(x);
 }
 function kidAt(i){return kidYap(i,kasaba.gifts[i])}
+// Adı söylenen arkadaşlardan üçünün yüzü değişik: Yaz ve Mercan örgülü, Özgür kısa saçlı.
+const YUZ={5:19,7:20,34:21};
 function kidYap(i,h){
  if(!kidPool[i]){
-   const kid=kidPool[i]=NoelKisi('cocuk',i);scene.add(kid.root);kid.root.visible=false;
+   const kid=kidPool[i]=NoelKisi('cocuk',YUZ[i]??i);scene.add(kid.root);kid.root.visible=false;
    kid.shade=patch(scene,0x2a245b,h.x,.027,h.z+2.1,1.06,.64,.62);kid.shade.visible=false
  }
  return kidPool[i]

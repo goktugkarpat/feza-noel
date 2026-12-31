@@ -39,6 +39,23 @@ SOZ = {
     "bitti": "Bütün hediyeleri dağıttık Feza!",
     "senin": "Bu son hediye de senin!",
     "yil": "Mutlu yıllar, Feza!",
+    # Feza'nın arkadaşları (src/surus.js ARKADAS): _1 yaklaşırken, _2 hediyesini alınca
+    "efe_1": "Bak, bu senin arkadaşın Efe!",
+    "efe_2": "Efe çok sevindi!",
+    "deniz_1": "Bak, arkadaşın Deniz Ali bekliyor!",
+    "deniz_2": "Deniz Ali hediyesine bayıldı!",
+    "zeynep_1": "Bak bak, arkadaşın Zeynep Ada el sallıyor!",
+    "zeynep_2": "Zeynep Ada çok mutlu oldu!",
+    "yaz_1": "Arkadaşın Yaz da burada!",
+    "yaz_2": "Yaz hediyesini çok beğendi!",
+    "ozgur_1": "Bak, arkadaşın Özgür seni bekliyor!",
+    "ozgur_2": "Özgür sevinçten zıplıyor!",
+    "mercan_1": "Bak, kulede arkadaşın Mercan var!",
+    "mercan_2": "Mercan'ın yüzü güldü!",
+    "gun_1": "Arkadaşın Gün buzda kayıyor!",
+    "gun_2": "Gün hediyesini çok sevdi!",
+    "ruya_1": "Kulede arkadaşın Rüya bekliyor!",
+    "ruya_2": "Bak, Rüya nasıl da sevindi!",
 }
 OKUNUS = [(r"\bFeza\b", "Fezâ"), (r"\bAferin\b", "Âferin")]   # uzatma işareti olmazsa model "Feyza" okuyor, "Aferin"i ikinci heceden vurguluyor
 ROOT = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(ROOT, "ses"); PAKET = os.path.join(OUT, "baba.js")

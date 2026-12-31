@@ -13,6 +13,7 @@ Bilgisayarda klasörün tamamını indirip **index.html** dosyasına çift tıkl
 - Yeşil **Başla** düğmesine dokunun. Parmağınızı yukarı kaydırınca kızak havalanır, bırakınca yere iner.
 - Yoldaki yıldızları toplayın, şeker halkalardan geçin, kardan adamlara çarpmamaya çalışın (çarpınca yalnız kar savrulur).
 - Hediye düğmesi çıkınca basın; o sırada bekleyen çocuğun çevresinde yeşil bir halka yanar ve atılan hiçbir hediye boşa gitmez. Paket çocuğun ellerine uçar; çocuk paketi açar ve içinden oyuncağı çıkar. Hiç basılmazsa paketi Noel Baba yetiştirir; kaybetmek yok.
+- Sekiz kapıda Feza'nın **arkadaşları** bekler: Efe, Deniz Ali, Zeynep Ada, Yaz, Özgür, Mercan, Gün ve Rüya. Noel Baba onları yaklaşırken ve hediyelerini alınca adlarıyla söyler.
 - İki evde paket **bacadan** atılır; boş geçilirse de hediye yerine ulaşır. Yıldızlar yalnız kızak içlerinden geçince toplanır.
 - Her sokakta bir **büyük an** var: Çamlı Sokak'ta kartopu atılan dev kardan adam, Kurabiye Pazarı'nda süslenen kurabiye evi, Buzlu İskele'de buzdan çıkan dev balina.
 - Yıldızlar toplandıkça (ya da sokağın sonuna doğru) geyiğin burnu parlar ve kızak **süper uçuşa** kalkar.

@@ -22,7 +22,7 @@ window.NoelSes=function(){
     pulse=ac.createBuffer(1,Math.ceil(ac.sampleRate*1.07),ac.sampleRate);const arr=pulse.getChannelData(0);
     for(let i=0;i<arr.length;i++)arr[i]=r()*2-1;
     let primer=ac.createBufferSource();primer.buffer=ac.createBuffer(1,128,ac.sampleRate);primer.connect(master);primer.start();
-    for(let [pack,syllables] of [['baba',['merhaba','gel','dagit','sira','uc','dokun','isabet1','isabet2','isabet3','isabet4','can','sokak2','balkon','zipla','sokak3','kayan','gezi1','gezi2','gezi3','eve','yetis1','yetis2','kar1','hizli1','bitti','senin','yil']],['seslik',['duduk','minti','perde','su']],['ufak',['kos','kagit','savrul','tut','kapak','pop']]]){
+    for(let [pack,syllables] of [['baba',['merhaba','gel','dagit','sira','uc','dokun','isabet1','isabet2','isabet3','isabet4','can','sokak2','balkon','zipla','sokak3','kayan','gezi1','gezi2','gezi3','eve','yetis1','yetis2','kar1','hizli1','bitti','senin','yil',...['efe','deniz','zeynep','yaz','ozgur','mercan','gun','ruya'].flatMap(a=>[a+'_1',a+'_2'])]],['seslik',['duduk','minti','perde','su']],['ufak',['kos','kagit','savrul','tut','kapak','pop']]]){
      script(pack).then(()=>syllables.forEach(n=>void decode(n).catch(no))).catch(no)
     }
     log('ses hazır')

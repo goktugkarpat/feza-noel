@@ -159,11 +159,14 @@ window.NoelSurus=function({scene,k,f,b,kasaba,fx,audio,cocuk,oyuncak,isler}){
   d.yolda=false;d.tamam=true;d.an=t;d.baba=o.baba;
   d.isabet=!o.baba;d.tam=!o.baba;
   a.copy(o.to);fx.burst(a,d.tam?44:22,d.tam?1.25:.8,d.tam?2:1);
-  audio.hit(d.tam?'isabet':'yakala');if(d.tam){bolt=t;soz(['isabet1','isabet2','isabet3','isabet4'],9)}else if(d.baba)soz(['yetis1','yetis2'],9);
+  audio.hit(d.tam?'isabet':'yakala');if(d.tam)bolt=t;if(ARKADAS[d.no])arkSoz={ad:ARKADAS[d.no]+'_2',an:t};else if(d.tam){soz(['isabet1','isabet2','isabet3','isabet4'],9)}else if(d.baba)soz(['yetis1','yetis2'],9);
   degisti=true
  }
  /* ---- çocuklar ---- */
- let degisti=false,anlat={};
+ // Feza'nın arkadaşları: kapı numarası → sözlerin adı (ses/baba.js; _1 yaklaşırken, _2 hediyesini alınca).
+ // Görünüşleri src/oyun.js içindeki YUZ ile eşleşir: örgülü ve kirpikliler kız.
+ const ARKADAS={0:'efe',2:'deniz',29:'zeynep',5:'yaz',7:'ozgur',34:'mercan',10:'gun',39:'ruya'};
+ let degisti=false,anlat={},arkSoz=null;
  // Noel Baba ara sıra konuşur; sözler üst üste binmez, aynı söz art arda gelmez.
  let sozAn=-99;const sozNo={};
  function soz(liste,ara){
@@ -242,11 +245,11 @@ window.NoelSurus=function({scene,k,f,b,kasaba,fx,audio,cocuk,oyuncak,isler}){
  }
  /* ---- akış ---- */
  function enter(d,x,speed,y=0){
-  if(acik)exit();sec(d);kuyruk=isler(d);zip=canAn=fisek=-9;ilgi=0;anons=d?['','sokak2','sokak3'][d]:null;anlat={};
+  if(acik)exit();sec(d);kuyruk=isler(d);zip=canAn=fisek=-9;ilgi=0;anons=d?['','sokak2','sokak3'][d]:null;anlat={};arkSoz=null;
   root.visible=acik=true;kilit=null;basili=false;Object.assign(st,{x,y,speed,done:false,fren:1,yuksel:null});
   hedef=vy=t=hizli=sersem=seri=topla=isN=isAn=0;parmak=false;bolt=atAn=seriAn=-9;konustu=d>0;degisti=true;sozAn=ucAn=-99;
   for(const e of esya){e.al=-1;if(e.g)e.g.visible=false}
-  for(const d of duraklar[no]){d.tamam=d.yolda=d.isabet=d.tam=d.baba=d.patla=d.dur=d.tut=false;d.durAn=undefined;d.gor=1e9;d.kosX=d.hx=d.hv=0;d.ev=d.no<25?kasaba.gifts[d.no]:kasaba.ara[d.no-25]}
+  for(const d of duraklar[no]){d.tamam=d.yolda=d.isabet=d.tam=d.baba=d.patla=d.dur=d.tut=d.tanit=false;d.durAn=undefined;d.gor=1e9;d.kosX=d.hx=d.hv=0;d.ev=d.no<25?kasaba.gifts[d.no]:kasaba.ara[d.no-25]}
   for(const o of paket){o.an=-9;o.p.root.visible=false}
   for(const m of ek)m.enter?.(d);
  }
@@ -272,7 +275,7 @@ window.NoelSurus=function({scene,k,f,b,kasaba,fx,audio,cocuk,oyuncak,isler}){
   if(st.y<=0&&vy<0){if(vy<-1.2){audio.hit('land');fx.burst(a.set(st.x,.1,z(st.x)+.4),16,.6,0)}vy=0}
   if(st.y>1.1&&!ogrendi)ogrendi=t;
   if(anons&&t>.5&&!audio.speaking){audio.talk(anons);sozAn=t;anons=null}
-  if(!no&&!ogrendi&&!kilit&&t>1&&t-ucAn>14&&!audio.speaking){ucAn=t;sozAn=t;audio.talk('uc')}
+  if(!no&&!ogrendi&&!kilit&&t>1&&t-ucAn>14&&!audio.speaking&&!sira.some(q=>ARKADAS[q.no]&&!q.tanit&&q.x-st.x<42&&q.x-st.x>12)){ucAn=t;sozAn=t;audio.talk('uc')}
   st.flight=clamp(st.y*.6);
   st.tilt+=(clamp(vy*.055,-.2,.2)-st.tilt)*vel(9,dt);
   st.boost=max(1-s(.5,1.6,t-bolt),s(0,.3,hizli)*.8);
@@ -288,9 +291,16 @@ window.NoelSurus=function({scene,k,f,b,kasaba,fx,audio,cocuk,oyuncak,isler}){
    // Halka yalnız atış anında görünür ve hep yeşildir: "şimdi bas".
    nisan.position.set(kx(d),d.kule?d.kule+.06:0,kidZ(d)+.3);nisan.scale.setScalar((d.kule?.72:1)*(1.3+.1*sin(time*12)));st.hedefte=true;
    if(!konustu&&!audio.speaking){konustu=true;sozAn=t;audio.talk('dokun')}
-   const an=d.kule?'balkon':d.yer==='b'?'kayan':'';if(an&&!anlat[an]&&!audio.speaking){anlat[an]=true;sozAn=t;audio.talk(an)}
+   const an=ARKADAS[d.no]?'':d.kule?'balkon':d.yer==='b'?'kayan':'';if(an&&!anlat[an]&&!audio.speaking){anlat[an]=true;sozAn=t;audio.talk(an)}
   }else st.hedefte=false;
   st.yakin=!!yakin;
+  // Arkadaşlar adlarıyla: söz sırasını bekler, geciken söz hiç söylenmez.
+  if(arkSoz&&t-arkSoz.an>3)arkSoz=null;
+  if(!audio.speaking&&t-canAn>=1.6){
+   const c=arkSoz?null:sira.find(q=>ARKADAS[q.no]&&!q.tanit&&!q.tamam&&!q.yolda&&q.x-st.x<27&&q.x-st.x>12);
+   if(arkSoz){sozAn=t;audio.talk(arkSoz.ad);arkSoz=null}
+   else if(c){c.tanit=true;sozAn=t;audio.talk(ARKADAS[c.no]+'_1')}
+  }
   for(const o of paket){
    if(o.an<0)continue;const h=(t-o.an)/UCUS;
    if(ek.some(m=>m.paket?.(o,h,o.p.root)))continue;

@@ -1,7 +1,7 @@
 /* İnternetsiz çalışma. tools/sw_uret.py yazar; elle değiştirme.
    index.html önce ağdan, diğer dosyalar önce önbellekten. Yalnız 'feza-noel-' önekli eski önbellekleri siler. */
 'use strict';
-const ONEK='feza-noel-',CACHE=ONEK+'cf906f5ad1';
+const ONEK='feza-noel-',CACHE=ONEK+'f2c0f7b724';
 const DOSYALAR=[
  "index.html",
  "kar.css",
